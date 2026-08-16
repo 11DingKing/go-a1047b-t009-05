@@ -89,7 +89,7 @@ func (d *Dispatch) AnomaliesNeedingEscalation() []*domain.Anomaly {
 	now := d.Clock.Now()
 	var out []*domain.Anomaly
 	for _, a := range d.Store.Anomalies() {
-		if a.State == domain.AnomalyReported && now.After(a.AckDeadlineAt()) {
+		if a.Level == domain.Level1 && a.State == domain.AnomalyReported && now.After(a.AckDeadlineAt()) {
 			out = append(out, a)
 		}
 	}
